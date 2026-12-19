@@ -1284,6 +1284,20 @@
       },
       {
         "category": "Autobuff Options",
+        "default": false,
+        "description": "Stop automatic self-buffs after seeing a player-configured SafeMapNPCs marker. Off by default. Detection lasts until the AI reloads (normally on a map change); it is not saved. Manual skills, healing, attacks and buffs aimed at other players remain available. This is NPC-based inference, not a map-name API.",
+        "name": "SuppressSelfBuffsInSafeMaps",
+        "type": "bool"
+      },
+      {
+        "category": "Autobuff Options",
+        "default": "",
+        "description": "Comma/space-separated NPC sprite/class IDs, optionally with exact coordinates: ID@X:Y. Example syntax: 123@100:200, 456 (not a recommended NPC list). Use the type from AAI_ACTORS, not the runtime Actor number. Empty by default. Shared sprites may appear on combat maps; coordinates make a marker more specific but do not guarantee a unique map. Only visible non-monster actors can match.",
+        "name": "SafeMapNPCs",
+        "type": "npcMarkers"
+      },
+      {
+        "category": "Autobuff Options",
         "default": 0,
         "description": "Set this to when you want your homunculus to use offensive buff skills: Flitting, Mental Charge and Blood Lust",
         "enum": "UseOffensiveBuffOptions",

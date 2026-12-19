@@ -218,6 +218,10 @@ window.AzzyHomSchema = [
     description: 'This is the farthest from the owner that the homun will be allowed to get before dropping all targets and moving back to the owner. This value is used while the owner is NOT moving (see also MobileMoveBounds) To control aggro range of homun, use the AggroDist options, not MoveBounds. To set distance from owner that homun should return to after killing use FollowStayBack, not MoveBounds. ' },
   { name: 'MobileMoveBounds', category: 'Walk/Follow Options', type: 'int', default: 14, min: 1, max: 15,
     description: 'This is the farthest from the owner that the homun will be allowed to get before dropping all targets and moving back to the owner. This value is used while the owner IS moving (see also StationaryMoveBounds) To control aggro range of homun, use the AggroDist options, not MoveBounds. It matches StationaryMoveBounds by default; lower it if the homunculus gets left behind while you walk.' },
+  { name: 'SuppressSelfBuffsInSafeMaps', category: 'Autobuff Options', type: 'bool', default: false,
+    description: 'Stop automatic self-buffs after seeing a player-configured SafeMapNPCs marker. Off by default. Detection lasts until the AI reloads (normally on a map change); it is not saved. Manual skills, healing, attacks and buffs aimed at other players remain available. This is NPC-based inference, not a map-name API.' },
+  { name: 'SafeMapNPCs', category: 'Autobuff Options', type: 'npcMarkers', default: '',
+    description: 'Comma/space-separated NPC sprite/class IDs, optionally with exact coordinates: ID@X:Y. Example syntax: 123@100:200, 456 (not a recommended NPC list). Use the type from AAI_ACTORS, not the runtime Actor number. Empty by default. Shared sprites may appear on combat maps; coordinates make a marker more specific but do not guarantee a unique map. Only visible non-monster actors can match.' },
   { name: 'UseOffensiveBuff', category: 'Autobuff Options', type: 'enum', enum: 'UseOffensiveBuffOptions', default: 0,
     description: 'Set this to when you want your homunculus to use offensive buff skills: Flitting, Mental Charge and Blood Lust' },
   { name: 'UseDefensiveBuff', category: 'Autobuff Options', type: 'enum', enum: 'UseDefensiveBuffOptions', default: 0,
@@ -431,6 +435,7 @@ window.AzzyHomSchema = [
 // Options the classic AzzyAI (classic branch, GUI 1.56) does not know; hidden and
 // never written in Classic mode.
 window.AzzyHomHgOnly = [
+  'SuppressSelfBuffsInSafeMaps', 'SafeMapNPCs',
   'CastInterruptLimit', 'CastInterruptPause', 'CastInterruptUnconfirmed',
   'ServerType', 'AutoDetectServerType', 'SphereTrackInterval', 'EleanorComboGap', 'EleanorComboDance', 'CommandedFightStay', 'UseDieterBlastForge', 'UseDieterTempering',
   'UseEiraTwisterCutter', 'EiraTwisterCutterLevel', 'UseEiraAbsoluteZephyr', 'EiraAbsoluteZephyrLevel',

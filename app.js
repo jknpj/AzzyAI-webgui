@@ -743,6 +743,7 @@
   }
 
   function isDefault(entry, value) {
+    if (entry.type === 'npcMarkers') return String(value) === String(entry.default);
     if (entry.type === 'bool') return !!value === !!entry.default;
     return Number(value) === Number(entry.default);
   }
@@ -764,6 +765,16 @@
       });
       if (!known) input.appendChild(option(String(v), v, true));
       input.addEventListener('change', function () { onChange(Number(input.value)); });
+    } else if (entry.type === 'npcMarkers') {
+      input = el('input', { type: 'text', class: 'form-control form-control-sm' });
+      input.value = String(v);
+      input.addEventListener('change', function () {
+        if (!L.validNpcMarkers(input.value)) {
+          input.value = String(values[entry.name]);
+          return;
+        }
+        onChange(input.value.trim().replace(/\s+/g, ' '));
+      });
     } else {
       input = el('input', {
         type: 'number', class: 'form-control form-control-sm',

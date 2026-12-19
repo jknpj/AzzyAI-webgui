@@ -2,6 +2,8 @@
 window.AzzyI18nDesc = window.AzzyI18nDesc || {};
 window.AzzyI18nDesc.es = {
   hom: {
+    SuppressSelfBuffsInSafeMaps: 'Pausar los buffs automáticos sobre el propio homúnculo tras ver un marcador SafeMapNPCs configurado por el jugador. Desactivado por defecto. La detección dura hasta que la IA se recarga (normalmente al cambiar de mapa) y no se guarda. Las habilidades manuales, curaciones, ataques y buffs sobre otros jugadores siguen disponibles. Es una inferencia por NPC, no una API de mapa.',
+    SafeMapNPCs: 'IDs de sprite/clase de NPC separados por comas o espacios; coordenadas opcionales: ID@X:Y. Ejemplo de sintaxis: 123@100:200, 456 (no es una lista recomendada). Usa el type de AAI_ACTORS, no el número Actor. Vacío por defecto. Los sprites compartidos pueden aparecer en mapas de combate; las coordenadas hacen el marcador más específico, pero no garantizan un mapa único. Solo coinciden actores visibles no clasificados como monstruos.',
     CastInterruptUnconfirmed: 'Contar también fallos ofensivos sin lanzamiento visible o finalización confirmada, con objetivo vivo y en alcance y SP suficiente. Puede incluir rechazos del servidor. Usa el mismo límite y pausa. Desactivado por defecto; H_Extra.lua tiene prioridad.',
     CastInterruptLimit: 'Interrupciones confirmadas de lanzamiento ofensivo antes de pausar temporalmente esa habilidad. Predeterminado: 3. 0 desactiva. Un lanzamiento completado reinicia el contador. Buffs, combos y rechazos sin interrupción confirmada no cuentan.',
     CastInterruptPause: 'Milisegundos para omitir la habilidad después de CastInterruptLimit interrupciones confirmadas. Predeterminado: 5000. Otras habilidades utilizables o ataques normales siguen disponibles. Valor positivo; no cambia el cooldown del servidor.',

@@ -6,7 +6,15 @@
 (function () {
   'use strict';
 
-  var TOKEN = '(-?(?:\\d+(?:\\.\\d*)?|\\.\\d+)|[A-Za-z_][A-Za-z0-9_]*)';
+  var TOKEN = '("[^"\\r\\n]*"|\\\'[^\\\'\\r\\n]*\\\'|-?(?:\\d+(?:\\.\\d*)?|\\.\\d+)|[A-Za-z_][A-Za-z0-9_]*)';
+
+  function validNpcMarkers(value) {
+    return String(value).split(/[,\t\r\n\f\v ]+/).filter(Boolean).every(function (token) {
+      var m = /^(\d+)(?:@(\d+):(\d+))?$/.exec(token);
+      return !!m && Number(m[1]) > 0 && Number(m[1]) <= 2147483647 &&
+        (m[2] === undefined || (Number(m[2]) <= 2147483647 && Number(m[3]) <= 2147483647));
+    });
+  }
 
   function escapeRegex(s) {
     return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -52,6 +60,11 @@
 
   function fromToken(entry, token) {
     switch (entry.type) {
+      case 'npcMarkers': {
+        if (!/^("[^"]*"|'[^']*')$/.test(token)) return undefined;
+        var markers = token.slice(1, -1);
+        return validNpcMarkers(markers) ? markers : undefined;
+      }
       case 'bool':
         if (token === 'true') return true;
         if (token === 'false') return false;
@@ -76,6 +89,9 @@
 
   function toToken(entry, value) {
     switch (entry.type) {
+      case 'npcMarkers':
+        if (!validNpcMarkers(value)) throw new Error('Invalid NPC markers: use ID or ID@X:Y');
+        return JSON.stringify(String(value).trim().replace(/\s+/g, ' '));
       case 'bool': return value ? '1' : '0';
       case 'serverType': return Number(value) === 1 ? 'SERVER_PRIVATE' : 'SERVER_OFFICIAL';
       case 'double': return String(Number(value));
@@ -96,6 +112,7 @@
   }
 
   function sameValue(entry, a, b) {
+    if (entry.type === 'npcMarkers') return String(a) === String(b);
     if (entry.type === 'bool') return !!a === !!b;
     return Number(a) === Number(b);
   }
@@ -176,6 +193,7 @@
     loadPresent: loadPresent,
     saveOverrides: saveOverrides,
     sameValue: sameValue,
+    validNpcMarkers: validNpcMarkers,
     defaults: defaults,
     clamp: clamp,
     padName: padName,

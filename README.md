@@ -41,6 +41,17 @@ When you open a `USER_AI` folder, the version is detected automatically: the cur
 
 ## Notes on some newer options
 
+**AzzyAI 2.2.0+: Autobuff Options > SuppressSelfBuffsInSafeMaps** is off by default.
+Enable it and edit **SafeMapNPCs** to recognize safe areas by player-supplied NPC sprite/class
+IDs, optionally `ID@X:Y`, separated by commas or spaces. The list starts empty; there is no
+hard-coded city/NPC database. Use the `type` from `AAI_ACTORS`, not the runtime `Actor` number.
+Detection lasts until the AI reloads (normally on map changes), even if the NPC leaves view.
+It suppresses automatic self-buffs, not manual skills, healing, attacks or buffs on other players.
+Shared sprites/coordinates can produce false matches; this is not a direct map-name API.
+See the [setup guide](https://github.com/jknpj/AzzyAI/blob/main/docs/REFERENCE.md#34-buff-skills).
+The fields are hidden in Classic mode. Run `node tools/test-npc-markers.js` to check the
+restricted marker format and configuration round-trips.
+
 **AutoSkill Options > CastInterruptLimit** (default 3, 0 disables) and
 **CastInterruptPause** (default 5000 ms) configure a temporary per-skill pause
 after confirmed offensive cast interruptions. Successful casts reset the count;
